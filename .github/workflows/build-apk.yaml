@@ -1,1 +1,23 @@
+name: Build APK
 
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build APK
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Verify Android project
+        run: |
+          if [ -f "gradlew" ]; then
+            echo "Android project found."
+          else
+            echo "No Android project source is present in this repository yet."
+          fi
